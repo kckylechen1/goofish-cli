@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "goofish-cli"
-version = "0.8.0"
+version = "0.9.0"
 description = "闲鱼 CLI — 支持 MCP，未来支持 Claude Skills。为 AI Agent 提供闲鱼自动化基础能力。"
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -39,11 +39,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# JPEG 上传前按 EXIF 纠正方向；未安装时原样上传。
+images = ["pillow>=13.0"]
 dev = [
   "pytest>=8.0",
   "pytest-asyncio>=0.23",
   "ruff>=0.4",
   "mypy>=1.10",
+  "pillow>=13.0",
 ]
 
 [project.scripts]
